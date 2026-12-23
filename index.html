@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório de disparos Argic</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap"><style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1e2023);--ink:light-dark(#111214,#f1f2f3);--mut:light-dark(#54585e,#a3a8af);--line:light-dark(#cfd2d6,#363a3f);
+--lida:light-dark(#0a8f3c,#1fae4b);--entregue:light-dark(#257de0,#3d92f0);--enviada:light-dark(#f28c00,#dc8416);--falha:light-dark(#c8202f,#dc3545);--err:light-dark(#a81522,#ff8f97)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+h1,h2,h3,p{margin:0}h1{font-size:24px;font-weight:600;line-height:1.1}h2{font-size:20px;font-weight:600;line-height:1.2}h3{font-size:16px;font-weight:600}
+.big{font-size:clamp(30px,4.6vw,48px);line-height:1.05;font-weight:500;letter-spacing:-.02em;text-wrap:balance}
+.m{color:var(--mut)}.s{font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:6px;background:var(--card);cursor:pointer;font-weight:500}
+button:hover{border-color:var(--ink)}button.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+textarea{resize:vertical;line-height:1.4}label{display:grid;gap:4px;font-size:14px;font-weight:500;align-content:start}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}
+.scroll{overflow-x:auto}section{margin-top:clamp(28px,4vw,48px)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,4vw,48px)}
+table{width:100%;border-collapse:collapse;font-size:15px}th{font-size:13px;font-weight:500;color:var(--mut);text-align:left}
+th,td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+header{padding-top:18px;background:var(--card);border-bottom:1px solid var(--line)}
+header:has(#nav[hidden]){padding-bottom:18px}#nav{margin-top:12px}#tabs{display:flex;gap:4px}#esc{flex:0 1 680px;flex-wrap:nowrap;padding-bottom:10px}#fm{flex:0 0 245px}#fk{flex:1 1 0}#fk.on{border:2px solid var(--ink);font-weight:600}@media(max-width:600px){#esc{flex-basis:100%;flex-wrap:wrap}#fm,#fk{flex:1 1 100%}}
+#tabs button{flex:none;border:0;border-bottom:4px solid transparent;border-radius:0;background:none;color:var(--mut);max-width:400px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+#mn{position:relative}#mn summary{list-style:none;min-height:44px;padding:9px 16px;border:1px solid var(--line);border-radius:6px;cursor:pointer;font-weight:500}#mn summary::-webkit-details-marker{display:none}#mn summary:hover{border-color:var(--ink)}#mn>div{position:absolute;right:0;top:50px;z-index:9;width:270px;padding:6px;display:grid;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px #0003}#mn>div button{border:0;text-align:left}#mn>div button:hover{background:var(--bg)}#mn span{display:block;font-size:13px;font-weight:400;color:var(--mut)}@media(max-width:600px){#mn>div{right:auto;left:0}}
+#msg{margin-bottom:24px;padding:12px 16px;border-radius:6px;background:var(--ink);color:var(--bg)}#msg button{background:none;color:inherit;border-color:currentColor;min-height:36px;padding:4px 12px}
+main{padding-block:24px 72px}
+.fil{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+
+
+.esc{position:relative;margin-top:26px}.bar{display:flex;gap:2px;height:clamp(84px,12vw,132px)}.bar i{border-radius:4px;min-width:3px}
+.reg{height:12px;margin-top:6px;background:repeating-linear-gradient(90deg,var(--mut) 0 1px,transparent 1px 2%);border-right:1px solid var(--mut);opacity:.7}
+.tk{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.leg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}.leg b{display:block;font-size:clamp(24px,3vw,34px);font-weight:500;line-height:1.1}
+@media(max-width:600px){.leg{grid-template-columns:1fr 1fr}}
+.mini{display:flex;gap:2px;height:16px}.mini i{border-radius:3px}
+.cl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 5.5em;gap:4px 18px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 0;font-weight:400}
+.cl:hover b{text-decoration:underline}.cl>:last-child{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.cl{grid-template-columns:minmax(0,1fr) 5.5em}.cl .mini{grid-column:1/-1;grid-row:2}}
+.ac{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:2px;margin-top:16px}.ac>div{background:var(--card);padding:18px;display:grid;gap:8px;align-content:space-between}
+.hb{display:grid;grid-template-columns:8.5em minmax(0,1fr) 9.5em;gap:12px;align-items:center;padding:7px 0;font-size:15px}.hb i{display:block;height:16px;border-radius:0 4px 4px 0;background:var(--lida)}.hb :last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hb.t{grid-template-columns:minmax(0,1fr) 9.5em}.hb.t i{grid-column:1/-1;grid-row:2}.hb.t :nth-child(3){text-align:right}
+
+
+#form{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;margin-top:24px}@media(max-width:800px){#form{grid-template-columns:minmax(0,1fr)}}
+.col{display:grid;gap:16px;align-content:start}#bruto{min-height:260px;font-size:16px}
+#conf{background:var(--card);padding:18px;border-radius:6px}.warn{color:var(--err);font-weight:500}
+
+#lista details{border-bottom:1px solid var(--line)}#lista summary{list-style:none;cursor:pointer}#lista summary::-webkit-details-marker{display:none}#lista .cl{border:0}#lista details>div{padding:0 0 24px}</style></head><body>
+<header><div class="w" style="padding-bottom:18px"><div class="row sp"><h1>Relatório de disparos Argic</h1><span class="m s">Atualizado em 23/12/2026</span></div></div></header>
+<main class="w"><div class="fil" style="max-width:560px"><label>Mês<select id="fm"></select></label><label>Empreendimento<select id="fe"></select></label></div>
+<section><p class="big" id="achado"></p><p class="m" id="sub" style="margin-top:10px"></p><div id="escala"></div></section>
+<div id="corpo"><section><h2>Campanhas</h2><p class="m s">Toque em uma campanha para ver os detalhes.</p><div id="lista" style="margin-top:8px"></div></section>
+<div class="g2"><section><h2>Leitura por template</h2><div id="tpl" style="margin-top:10px"></div></section><section><h2>Leitura por horário de envio</h2><div id="hor" style="margin-top:10px"></div></section></div>
+<section id="sfal"><h2>Motivos de falha</h2><div id="fal"></div></section></div>
+<p class="m s" style="margin-top:28px;max-width:75ch">Todas as taxas são sobre o total de disparos. Quem desativa a confirmação de leitura no WhatsApp aparece como "entregue", então a leitura real pode ser maior.</p></main>
+<script>
+const ORD=["lida","entregue","enviada","falha"];
+const ROT={"lida":"Lidas","entregue":"Entregues, não lidas","enviada":"Enviadas, não entregues","falha":"Falhas"};
+const SEMT="Sem template informado";
+const MINA=30;
+const NM=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nf=n=>n.toLocaleString('pt-BR');
+const pc=(a,b)=>b?(a/b*100).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%':'–';
+const fd=x=>x?x.slice(8,10)+'/'+x.slice(5,7)+'/'+x.slice(0,4)+(x[10]?' '+x.slice(11,16):''):'—';
+const escala=c=>`<div class="esc"><div class="bar" role="img" aria-label="${ORD.map(k=>ROT[k]+' '+pc(c[k],c.t)).join(', ')}">${ORD.map(k=>c[k]?`<i title="${ROT[k]}: ${nf(c[k])}" style="flex:${c[k]} 0 0;background:var(--${k})"></i>`:'').join('')}</div><div class="reg"></div><div class="tk"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+<div class="leg">${ORD.map(k=>`<div><b>${pc(c[k],c.t)}</b><span class="s"><i class="dot" style="background:var(--${k})"></i>${ROT[k]}</span><div class="m s">${nf(c[k])} de ${nf(c.t)}</div></div>`).join('')}</div></div>`;
+const mini=c=>`<span class="mini">${ORD.map(k=>c[k]?`<i title="${ROT[k]}: ${nf(c[k])}" style="flex:${c[k]} 0 0;background:var(--${k})"></i>`:'').join('')}</span>`;
+const mesN=k=>NM[+k.slice(5)-1]+' de '+k.slice(0,4);
+function conta(L){const c={lida:0,entregue:0,enviada:0,falha:0,t:L.length};for(const l of L)c[l.s]++;c.ent=c.lida+c.entregue;return c}
+function porTpl(cs){const g={};for(const c of cs){const k=c.tn||SEMT;(g[k]??=[]).push(...c.leads)}return Object.entries(g).map(([k,L])=>({k,...conta(L)})).sort((a,b)=>(b.t>=MINA)-(a.t>=MINA)||b.lida/b.t-a.lida/a.t)}
+function porHora(cs){const g={};for(const c of cs)for(const l of c.leads)if(l.e[10])(g[l.e.slice(11,13)]??=[]).push(l);return Object.keys(g).sort().map(h=>({k:h+'h às '+h+'h59',...conta(g[h])}))}
+function porMotivo(cs){const g={};for(const c of cs)for(const l of c.leads)if(l.s==='falha'){const k=l.m||'Motivo não registrado';g[k]=(g[k]||0)+1}return Object.entries(g).sort((a,b)=>b[1]-a[1])}
+const C=[{"nome":"Vivenza | Reativação Geral 90D - G11 (23/12)","data":"2026-12-23","emp":"Vivenza","tn":"argic_vivenza_geral_caixa_12x_v1","tx":"Olá, cf_primeiro_nome. Liberamos uma nova condição comercial para o Vivenza: sinal parcelado em até 12 meses e modelo associativo Caixa vigente, com congelamento do INCC após a assinatura do contrato.\n\nSou a Helena, da equipe comercial do Darlison na Argic. A obra já alcançou 60% de conclusão, com entrega prevista para agosto de 2027, a 800m da Praça de Casa Forte.\n\nFaz sentido eu te apresentar, em 2 minutos, as opções de 2 e 3 quartos?","leads":[{"s":"entregue","e":"2026-12-23T09"},{"s":"entregue","e":"2026-12-23T09"},{"s":"entregue","e":"2026-12-23T09"},{"s":"entregue","e":"2026-12-23T09"},{"s":"entregue","e":"2026-12-23T09"},{"s":"entregue","e":"2026-12-23T09"},{"s":"entregue","e":"2026-12-23T09"},{"s":"entregue","e":"2026-12-23T09"},{"s":"entregue","e":"2026-12-23T09"},{"s":"entregue","e":"2026-12-23T09"},{"s":"entregue","e":"2026-12-23T09"},{"s":"entregue","e":"2026-12-23T09"},{"s":"entregue","e":"2026-12-23T09"},{"s":"entregue","e":"2026-12-23T09"},{"s":"entregue","e":"2026-12-23T09"},{"s":"entregue","e":"2026-12-23T09"},{"s":"enviada","e":"2026-12-23T09"},{"s":"enviada","e":"2026-12-23T09"},{"s":"falha","e":"2026-12-23T09","m":"A Meta limitou mensagens de marketing para este contato."},{"s":"falha","e":"2026-12-23T09","m":"O número não pôde receber a mensagem no WhatsApp."},{"s":"falha","e":"2026-12-23T09","m":"O provedor recusou a mensagem. Veja o detalhe técnico."},{"s":"lida","e":"2026-12-23T09"},{"s":"lida","e":"2026-12-23T09"},{"s":"lida","e":"2026-12-23T09"},{"s":"lida","e":"2026-12-23T09"},{"s":"lida","e":"2026-12-23T09"},{"s":"lida","e":"2026-12-23T09"},{"s":"lida","e":"2026-12-23T09"},{"s":"lida","e":"2026-12-23T09"},{"s":"lida","e":"2026-12-23T09"},{"s":"lida","e":"2026-12-23T09"},{"s":"lida","e":"2026-12-23T09"},{"s":"lida","e":"2026-12-23T09"},{"s":"lida","e":"2026-12-23T09"},{"s":"lida","e":"2026-12-23T09"},{"s":"lida","e":"2026-12-23T09"},{"s":"lida","e":"2026-12-23T09"},{"s":"lida","e":"2026-12-23T09"},{"s":"lida","e":"2026-12-23T09"}]},{"nome":"Vivenza | Reativação Geral 90D - G02 (12/12)","data":"2026-12-12","emp":"Vivenza","tn":"argic_vivenza_geral_caixa_12x_v1","tx":"Olá, cf_primeiro_nome. Liberamos uma nova condição comercial para o Vivenza: sinal parcelado em até 12 meses e modelo associativo Caixa vigente, com congelamento do INCC após a assinatura do contrato.\n\nSou a Helena, da equipe comercial do Darlison na Argic. A obra já alcançou 60% de conclusão, com entrega prevista para agosto de 2027, a 800m da Praça de Casa Forte.\n\nFaz sentido eu te apresentar, em 2 minutos, as opções de 2 e 3 quartos?","leads":[{"s":"entregue","e":"2026-12-12T09"},{"s":"entregue","e":"2026-12-12T09"},{"s":"entregue","e":"2026-12-12T09"},{"s":"entregue","e":"2026-12-12T09"},{"s":"entregue","e":"2026-12-12T09"},{"s":"entregue","e":"2026-12-12T09"},{"s":"entregue","e":"2026-12-12T09"},{"s":"entregue","e":"2026-12-12T09"},{"s":"entregue","e":"2026-12-12T09"},{"s":"entregue","e":"2026-12-12T09"},{"s":"entregue","e":"2026-12-12T09"},{"s":"entregue","e":"2026-12-12T09"},{"s":"falha","e":"2026-12-12T09","m":"A Meta limitou mensagens de marketing para este contato."},{"s":"falha","e":"2026-12-12T09","m":"A Meta limitou mensagens de marketing para este contato."},{"s":"falha","e":"2026-12-12T09","m":"A Meta limitou mensagens de marketing para este contato."},{"s":"lida","e":"2026-12-12T09"},{"s":"lida","e":"2026-12-12T09"},{"s":"lida","e":"2026-12-12T09"},{"s":"lida","e":"2026-12-12T09"},{"s":"lida","e":"2026-12-12T09"},{"s":"lida","e":"2026-12-12T09"},{"s":"lida","e":"2026-12-12T09"},{"s":"lida","e":"2026-12-12T09"},{"s":"lida","e":"2026-12-12T09"},{"s":"lida","e":"2026-12-12T09"},{"s":"lida","e":"2026-12-12T09"},{"s":"lida","e":"2026-12-12T09"}]},{"nome":"Vivenza | Cluster Objeção Fluxo/Pix - E01 (11/12)","data":"2026-12-11","emp":"Vivenza","tn":"argic_vivenza_esp_fluxo_12x_v1","tx":"Olá, cf_primeiro_nome. Estou retomando seu interesse no Vivenza, na área nobre da Zona Norte de Recife.\n\nSou a Helena, da equipe comercial do Darlison na Argic. Estruturamos uma condição pensada para quem não quer se descapitalizar agora: sinal parcelado em até 12 meses, modelo associativo Caixa, possibilidade de uso do FGTS na entrada e congelamento do INCC após a assinatura.\n\nA obra está com 60% de conclusão para entrega em agosto de 2027, a 800m da Praça de Casa Forte, com opções de 2 quartos (49 m², a partir de R$ 609 mil) e 3 quartos (57 m²).\n\nSeu interesse continua sendo moradia ou investimento?","leads":[{"s":"entregue","e":"2026-12-11T17"},{"s":"entregue","e":"2026-12-11T17"},{"s":"entregue","e":"2026-12-11T17"},{"s":"entregue","e":"2026-12-11T17"},{"s":"entregue","e":"2026-12-11T17"},{"s":"entregue","e":"2026-12-11T17"},{"s":"entregue","e":"2026-12-11T17"},{"s":"lida","e":"2026-12-11T17"},{"s":"lida","e":"2026-12-11T17"},{"s":"lida","e":"2026-12-11T17"}]},{"nome":"Vivenza | Reativação Geral 90D - G01 (11/12)","data":"2026-12-11","emp":"Vivenza","tn":"argic_vivenza_geral_obra_12x_v1","tx":"Olá, cf_primeiro_nome. Você chegou a conhecer o empreendimento Vivenza, localizado na área nobre da Zona Norte de Recife?\n\nAqui é a Helena, da equipe comercial do Darlison, na Argic. Estou retomando nosso contato porque a obra já alcançou 60% de conclusão, com previsão de entrega para agosto de 2027, e ultrapassamos 90% das unidades comercializadas.\n\nNeste mês, liberamos uma condição comercial com parcelamento do sinal em até 12 meses. Para eu te atualizar apenas o que faz sentido: na época, seu interesse era para moradia ou investimento?","leads":[{"s":"entregue","e":"2026-12-11T17"},{"s":"entregue","e":"2026-12-11T17"},{"s":"entregue","e":"2026-12-11T17"},{"s":"entregue","e":"2026-12-11T17"},{"s":"entregue","e":"2026-12-11T17"},{"s":"entregue","e":"2026-12-11T18"},{"s":"entregue","e":"2026-12-11T18"},{"s":"entregue","e":"2026-12-11T18"},{"s":"falha","e":"2026-12-11T18","m":"A Meta limitou mensagens de marketing para este contato."},{"s":"falha","e":"2026-12-11T18","m":"O provedor recusou a mensagem. Veja o detalhe técnico."},{"s":"lida","e":"2026-12-11T17"},{"s":"lida","e":"2026-12-11T17"},{"s":"lida","e":"2026-12-11T17"},{"s":"lida","e":"2026-12-11T17"},{"s":"lida","e":"2026-12-11T17"},{"s":"lida","e":"2026-12-11T18"},{"s":"lida","e":"2026-12-11T18"},{"s":"lida","e":"2026-12-11T18"},{"s":"lida","e":"2026-12-11T18"}]}];
+const $=i=>document.getElementById(i),un=a=>[...new Set(a.filter(Boolean))].sort();
+$('fm').innerHTML='<option value="">Todos os meses</option>'+un(C.map(c=>c.data.slice(0,7))).reverse().map(k=>'<option value="'+k+'">'+mesN(k)+'</option>').join('');
+$('fe').innerHTML='<option value="">Todos</option>'+un(C.map(c=>c.emp)).map(x=>'<option>'+E(x)+'</option>').join('');
+const barras=(a,cl)=>{const mx=Math.max(...a.map(x=>x.lida/x.t),.01);return a.map(x=>'<div class="hb '+cl+'"><span style="overflow-wrap:anywhere">'+E(x.k)+(x.t<MINA?' <span class="m s">(amostra pequena)</span>':'')+'</span><i style="width:'+x.lida/x.t/mx*100+'%;'+(x.t<MINA?'opacity:.4':'')+'"></i><span>'+pc(x.lida,x.t)+' <span class="m s">'+nf(x.lida)+' de '+nf(x.t)+'</span></span></div>').join('')};
+function mostra(){const cs=C.filter(c=>(!$('fm').value||c.data.slice(0,7)===$('fm').value)&&(!$('fe').value||c.emp===$('fe').value)),k=conta(cs.flatMap(c=>c.leads)),ds=cs.map(c=>c.data).sort();
+$('achado').textContent=k.t?pc(k.lida,k.t)+' dos disparos foram lidos':'Nenhuma campanha com esses filtros';
+$('sub').textContent=k.t?nf(k.t)+' disparos em '+cs.length+(cs.length>1?' campanhas':' campanha')+', de '+fd(ds[0])+' a '+fd(ds.at(-1))+'. '+pc(k.ent,k.t)+' chegaram ao aparelho.':'';
+$('escala').innerHTML=k.t?escala(k):'';$('corpo').hidden=!k.t;
+$('lista').innerHTML=cs.map(c=>{const x=conta(c.leads);return '<details><summary class="cl"><span><b style="font-weight:600">'+E(c.nome)+'</b><br><span class="m s">'+E([fd(c.data),c.emp,nf(x.t)+' disparos'].filter(Boolean).join(' · '))+'</span></span>'+mini(x)+'<span>'+pc(x.lida,x.t)+'<br><span class="m s">lidas</span></span></summary><div>'+escala(x)+(c.tx?'<h3 style="margin-top:22px">Mensagem enviada</h3><p style="margin-top:6px;max-width:70ch;white-space:pre-wrap">'+E(c.tx)+'</p>':'')+'</div></details>'}).join('');
+$('tpl').innerHTML=barras(porTpl(cs),'t');$('hor').innerHTML=barras(porHora(cs),'');const mo=porMotivo(cs);$('sfal').hidden=!mo.length;
+$('fal').innerHTML='<table style="margin-top:8px"><thead><tr><th>Motivo</th><th>Contatos</th></tr></thead><tbody>'+mo.map(([m,n])=>'<tr><td>'+E(m)+'</td><td class="n">'+nf(n)+'</td></tr>').join('')+'</tbody></table>'}
+$('fm').onchange=$('fe').onchange=mostra;mostra();
+</script></body></html>
